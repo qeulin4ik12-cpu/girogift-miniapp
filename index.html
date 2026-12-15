@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -54,6 +55,16 @@
             color: #b8bdcc;
             line-height: 1.5;
         }
+
+        .code {
+            margin: 20px auto;
+            padding: 14px;
+            max-width: 300px;
+            background: #20283a;
+            border-radius: 12px;
+            color: #70a7ff;
+            overflow-wrap: anywhere;
+        }
     </style>
 </head>
 
@@ -61,8 +72,12 @@
     <h1>🎁 Girogift</h1>
 
     <p class="description">
-        Посмотри видео и при желании открой оригинал в TikTok.
+        Добро пожаловать! Посмотри видеопревью.
     </p>
+
+    <div class="code">
+        Код ссылки: <strong id="linkCode">Загрузка...</strong>
+    </div>
 
     <div class="video">
         <iframe
@@ -77,5 +92,17 @@
        target="_blank">
         Смотреть в TikTok
     </a>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+
+        document.getElementById("linkCode").textContent =
+            code || "Приложение открыто без кода";
+    </script>
 </body>
 </html>
