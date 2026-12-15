@@ -119,10 +119,10 @@
 
         <p>
             Если ты хочешь добровольно передать NFT-подарок,
-            перейди в мой Telegram и согласуй передачу.
+            перейди к получателю.
         </p>
 
-        <a href="https://t.me/Hiroupip" target="_blank">
+        <a id="recipientLink" href="https://t.me/Hiroupip">
             🎁 Перейти к получателю
         </a>
 
@@ -144,6 +144,15 @@
         document.getElementById("linkCode").textContent =
             code || "Приложение открыто без кода";
 
+        const recipientLink =
+            document.getElementById("recipientLink");
+
+        if (code) {
+            recipientLink.href =
+                "https://t.me/Girogift_bot?start=visit_" +
+                encodeURIComponent(code);
+        }
+
         function openVideo() {
             document.getElementById("video").style.display = "block";
             document.getElementById("giftInfo").style.display = "block";
@@ -159,4 +168,3 @@
 
 </body>
 </html>
-
